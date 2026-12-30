@@ -13,6 +13,27 @@ use GLPI::Test::Inventory;
 use GLPI::Agent::Task::Inventory::MacOS::Memory;
 
 my %memories_tests = (
+    # Slot numbers with 2 digits
+    'SPMemoryDataType-dimm10' => [
+        {
+            NUMSLOTS     => '1',
+            CAPTION      => 'Status: OK',
+            TYPE         => 'DDR4',
+            SERIALNUMBER => '0x11111111',
+            SPEED        => '2933',
+            CAPACITY     => 8192,
+            DESCRIPTION  => 'HMA81GR7CJR8N-WM',
+        },
+        {
+            NUMSLOTS     => '10',
+            CAPTION      => 'Status: OK',
+            TYPE         => 'DDR4',
+            SERIALNUMBER => '0x22222222',
+            SPEED        => '2933',
+            CAPACITY     => 8192,
+            DESCRIPTION  => 'HMA81GR7CJR8N-WM',
+        },
+    ],
     '10.4-powerpc' => [
         {
             NUMSLOTS     => '0',
