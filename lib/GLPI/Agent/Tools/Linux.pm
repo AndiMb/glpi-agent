@@ -688,7 +688,7 @@ sub getInterfacesFromIp {
             }
         } elsif ($line =~ /link\/\S+ ($any_mac_address_pattern)?/) {
             $interface->{MACADDR} = $1;
-        } elsif ($line =~ /inet6 (\S+)\/(\d{1,2})/) {
+        } elsif ($line =~ /inet6 (\S+)\/(\d{1,3})/) {
             my $address = $1;
             my $mask    = getNetworkMaskIPv6($2);
             my $subnet  = getSubnetAddressIPv6($address, $mask);
