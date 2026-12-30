@@ -17,6 +17,31 @@ use GLPI::Agent::Task::Inventory::MacOS::Storages;
 use GLPI::Agent::XML;
 
 my %testsSerialATA = (
+    # Two disks of the same model
+    'SPSerialATADataType4.xml' => [
+        {
+            NAME         => 'disk0',
+            MANUFACTURER => 'Seagate',
+            TYPE         => 'Disk drive',
+            INTERFACE    => 'SATA',
+            SERIAL       => 'Z1D00001',
+            MODEL        => 'ST1000DM003',
+            FIRMWARE     => '1.0',
+            DISKSIZE     => 953869,
+            DESCRIPTION  => 'ST1000DM003',
+        },
+        {
+            NAME         => 'disk1',
+            MANUFACTURER => 'Seagate',
+            TYPE         => 'Disk drive',
+            INTERFACE    => 'SATA',
+            SERIAL       => 'Z1D00002',
+            MODEL        => 'ST1000DM003',
+            FIRMWARE     => '1.0',
+            DISKSIZE     => 953869,
+            DESCRIPTION  => 'ST1000DM003',
+        },
+    ],
     'SPSerialATADataType.xml' => [
         {
             NAME         => 'disk0',
