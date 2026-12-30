@@ -266,7 +266,18 @@ my %testsUSBStorage = (
         }
     ],
     'SPUSBDataType4.xml' => [],
-    'macbook-SPUSBDataType.xml' => []
+    'macbook-SPUSBDataType.xml' => [],
+    'SPUSBDataType5.xml' => [
+        # Media name matching one of the filtered device names
+        {
+            NAME         => 'disk4',
+            TYPE         => 'Disk drive',
+            INTERFACE    => 'USB',
+            DESCRIPTION  => 'SanDisk USB Hub Drive',
+            DISKSIZE     => 61057,
+            MODEL        => 'SanDisk USB Hub Drive',
+        },
+    ],
 );
 
 my %testsFireWireStorage = (
