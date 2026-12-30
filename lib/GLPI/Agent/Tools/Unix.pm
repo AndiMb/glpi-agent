@@ -176,8 +176,12 @@ sub getFilesystemsFromDf {
 
     my @headers = split(/\s+/, $header);
 
+    # mount point is the last column and can include spaces
+    my $columns = $headers[1] && $headers[1] eq 'Type' ? 7 : 6;
+
     foreach my $line (@lines) {
-        my @infos = split(/\s+/, $line);
+        $line =~ s/\s+$//;
+        my @infos = split(/\s+/, $line, $columns);
 
         # depending on the df implementation, and how it is called
         # the filesystem type may appear as second colum, or be missing

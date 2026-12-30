@@ -10,6 +10,15 @@ use Test::More;
 use GLPI::Agent::Tools::Unix;
 
 my %df_tests = (
+    'linux-mount-point-with-space' => [
+        {
+            VOLUMN     => '/dev/sdb1',
+            TOTAL      => '100330',
+            FREE       => '50165',
+            TYPE       => '/media/My Disk',
+            FILESYSTEM => 'ext4'
+        },
+    ],
     'freebsd' => [
         {
             VOLUMN     => '/dev/ad4s1a',
