@@ -6,6 +6,7 @@ use lib 't/lib';
 
 use Test::Deep;
 use Test::Exception;
+use Test::MockModule;
 use Test::More;
 use Test::NoWarnings;
 
@@ -234,7 +235,7 @@ my %memory_tests = (
 plan tests =>
     (2 * scalar keys %memories_tests) +
     (scalar keys %memory_tests)       +
-    1;
+    2;
 
 my $inventory = GLPI::Test::Inventory->new();
 
@@ -253,3 +254,27 @@ foreach my $test (keys %memory_tests) {
     my $memory = GLPI::Agent::Task::Inventory::MacOS::Memory::_getMemory(file => $file);
     is($memory, $memory_tests{$test}, $test);
 };
+
+# system_profiler only reports the section related to the requested data type
+{
+    my %sections = (
+        SPMemoryDataType    => 'Memory',
+        SPHardwareDataType  => 'Hardware',
+    );
+    my $module = Test::MockModule->new('GLPI::Agent::Task::Inventory::MacOS::Memory');
+    $module->mock(
+        getSystemProfilerInfos => sub {
+            my (%params) = @_;
+            my $section = $sections{$params{type}};
+            my $infos = $module->original('getSystemProfilerInfos')->(
+                file => "resources/macos/system_profiler/10.6-macmini"
+            );
+            return { $section => $infos->{$section} };
+        }
+    );
+
+    is(
+        GLPI::Agent::Task::Inventory::MacOS::Memory::_getMemory(), 4096,
+        "total memory from the only requested data type"
+    );
+}

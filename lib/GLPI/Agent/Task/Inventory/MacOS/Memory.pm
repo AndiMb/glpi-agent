@@ -99,7 +99,7 @@ sub _getMemory {
     my (%params) = @_;
 
     my $infos = getSystemProfilerInfos(
-        type   => 'SPMemoryDataType',
+        type   => 'SPHardwareDataType',
         logger => $params{logger},
         file   => $params{file}
     );
