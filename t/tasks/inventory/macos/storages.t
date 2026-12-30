@@ -49,7 +49,7 @@ my %testsSerialATA = (
             MANUFACTURER => 'VBOX CD-ROM',
             INTERFACE    => 'SATA',
             SERIAL       => 'VB1-1a2b3c4d',
-            MODEL        => '',
+            MODEL        => 'VBOX CD-ROM',
             FIRMWARE     => '1.0',
             TYPE         => 'Disk drive',
             DESCRIPTION  => 'VBOX CD-ROM'
@@ -59,14 +59,28 @@ my %testsSerialATA = (
             MANUFACTURER => 'VBOX HARDDISK',
             INTERFACE    => 'SATA',
             SERIAL       => 'VB52cb5022-c69e4cc4',
-            MODEL        => '',
+            MODEL        => 'VBOX HARDDISK',
             FIRMWARE     => '1.0',
             DISKSIZE     => 40000,
             TYPE         => 'Disk drive',
             DESCRIPTION  => 'VBOX HARDDISK'
         }
     ],
-    'macbook-SPSerialATADataType.xml' => []
+    'macbook-SPSerialATADataType.xml' => [],
+    # Regexp special char in the name used as manufacturer
+    'SPSerialATADataType5.xml' => [
+        {
+            NAME         => 'disk2',
+            MANUFACTURER => 'Drobo (5N',
+            TYPE         => 'Disk drive',
+            INTERFACE    => 'SATA',
+            SERIAL       => 'DRB00001',
+            MODEL        => 'Drobo (5N',
+            FIRMWARE     => '1.0',
+            DISKSIZE     => 953869,
+            DESCRIPTION  => 'Drobo (5N',
+        },
+    ],
 );
 
 my %testsNVMe = (

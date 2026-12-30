@@ -62,9 +62,7 @@ sub _getNVMeStorages {
 
         _setDiskSize($hash, $storage);
 
-        # Cleanup manufacturer from model
-        $storage->{MODEL} =~ s/\s*$storage->{MANUFACTURER}\s*//i
-            if $storage->{MODEL};
+        _cleanupModel($storage);
 
         push @storages, _sanitizedHash($storage);
     }
@@ -99,9 +97,7 @@ sub _getSerialATAStorages {
 
         _setDiskSize($hash, $storage);
 
-        # Cleanup manufacturer from model
-        $storage->{MODEL} =~ s/\s*$storage->{MANUFACTURER}\s*//i
-            if $storage->{MODEL};
+        _cleanupModel($storage);
 
         push @storages, _sanitizedHash($storage);
     }
@@ -133,9 +129,7 @@ sub _getDiscBurningStorages {
 
         _setDiskSize($hash, $storage);
 
-        # Cleanup manufacturer from model
-        $storage->{MODEL} =~ s/\s*$storage->{MANUFACTURER}\s*//i
-            if $storage->{MODEL};
+        _cleanupModel($storage);
 
         push @storages, _sanitizedHash($storage);
     }
@@ -221,6 +215,17 @@ sub _getUSBStorages {
     }
 
     return @storages;
+}
+
+sub _cleanupModel {
+    my ($storage) = @_;
+
+    return if empty($storage->{MODEL}) || empty($storage->{MANUFACTURER});
+
+    # Cleanup manufacturer from model, but keep model if nothing else remains
+    my $model = $storage->{MODEL};
+    $model =~ s/\s*\Q$storage->{MANUFACTURER}\E\s*//i;
+    $storage->{MODEL} = $model unless empty($model);
 }
 
 sub _setDiskSize {
